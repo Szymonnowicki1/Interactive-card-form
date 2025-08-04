@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@100;200;300;400;500;600;700;800;900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+  
+  <title>Frontend Mentor | Interactive card details form</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+     * {
+      margin: 0;
+      padding: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      box-sizing: border-box;
+     }
+     body {
+      background-image: url("./images/circle.png");
+      background-repeat: no-repeat;
+      background-size: cover;
+      z-index: 1;
+     }
+     .square {
+      position: absolute;
+      top: 10%;
+      left: 10%;
+      right: 10%;
+      bottom: 10%;
+      display: flex;
+      box-shadow: 5px 10px 18px #888888;
+      background-color: white;
+      z-index: 2;
+     }
+     .left {
+      width: 30%;
+      height: 100%;
+      background-image: url("./images/bg-main-desktop.png");
+      background-repeat: no-repeat;
+     }
+     .right {
+      width: 70%;
+      height: 100%;
+     }
+     .form {
+      width: 35%;
+      height: 50%;
+      margin:  200px 0 0 400px;
+     }
+     .name {
+      margin-bottom: 5px;
+      font-size: 12px;
+     }
+     .date-input {
+      width: 20%;
+     }
+     .cvc {
+      width: 60%;
+     }
+     input {
+      border: 1px solid hsl(212, 12%, 71%); 
+      border-radius: 5px;
+      width: 100%;
+      height: 35px;
+      margin-bottom: 15px ;
+      gap: 20px;
+      padding: 10px;
+     }
+     button {
+      width: 100%;
+      border-radius: 5px;
+      margin-top: 20px;
+      background: linear-gradient(to right, hsl(249, 99%, 64%), hsl(278, 94%, 30%));
+      border: none;
+      padding: 15px 10px;
+      color: hsl(0, 100%, 100%);
+      font-size: 18px;
+      cursor: pointer;
+     }
+     .line {
+      display: flex;
+      gap: 10px;
+     }
+    .front-card {
+      position: absolute;
+      z-index: 10;
+      top: 10%;
+      left: 10%;
+      width: 30%;
+      aspect-ratio: 447 / 245; 
+      background-image: url("images/bg-card-front.png");
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      background-color: transparent; 
+    }
+    .back-card {
+      position: absolute;
+      z-index: 20;
+      top: 50%;
+      left: 17%;
+      width: 30%;
+      aspect-ratio: 447 / 245; 
+      background-image: url("images/bg-card-back.png");
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      background-color: transparent; 
+    }
+     .mm {
+      margin-left: -20px;
+     }
+     .card-logo {
+      position: absolute;
+      z-index: 20;
+      top: 14%;
+      left: 12%;;
+      width: 7%;
+      height: 7%;
+      background-image: url("images/card-logo.svg");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-color: transparent; 
+     }
+     .number-in-card {
+      position: relative;
+      top:55%;
+      left: 2%;
+      color: white;
+      font-size: 32px;
+      float: left;
+      justify-content: space-around;
+      display: block;
+      margin-left: 30px;
+     }
+     .card-name {
+      color: white;
+      text-transform: uppercase;
+      position:absolute;
+      top: 80%;
+      left: 2%;
+      margin-left: 30px;
+     }
+     .card-year {
+      position: absolute;
+      top: 80%;
+      right: 10%;
+      color: white;
+     }
+     .cvc-back {
+      position: relative;
+      color: white;
+      top: 44%;
+      left: 78%;
+      font-size: 20px;
+     }
+     .bird{
+      display: block;
+      margin-top: 10px;
+      margin-left: auto;
+      margin-right: auto;
+     }
+     .thank {
+      margin-top: 30px;
+      font-size: 36px;
+      color: black;
+      text-transform: uppercase;
+      text-align: center;
+     }
+     .we {
+      margin-top: 20px;
+      font-size: 20px;
+      color: hsl(212, 12%, 71%); 
+      text-align: center;
+     }
+     .continue {
+      margin-top: 40px;
+     }
+     .formik {
+      display: none;
+     }
+    .attribution { font-size: 11px; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+</head>
+<body>
+<div class="square">
+  <div class="front-card">
+    <div class="number-in-card">0000 0000 0000 0000</div>
+    <div class="card-name">Szymon Nowicki</div>
+    <div class="card-year"><span class="month">00</span>/<span class="year">00</span></div>
+  </div>
+  <div class="back-card">
+    <div class="cvc-back">000</div>
+  </div>
+  <div class="card-logo"></div>
+  <div class="left"></div>
+  <div class="right">
+    <div class="form">
+      <div class="name cardholder-name">
+        CARDHOLDER NAME
+      </div>
+      <div class="input cardholder-name-input">
+        <input type="text" placeholder="Szymon Nowicki">
+      </div>
+           <div class="name card-number-name">
+        CARD NUMBER
+      </div>
+      <div class="input card-number-input">
+        <input type="text" placeholder="1234 5678 9101 1121">
+      </div>
+      <div class="line">
+      <div class="date-input">
+        <div class="name date">
+        EXP. DATE 
+      </div>
+      <input class="month-input" type="text" placeholder="MM">
+      </div>
+      <div class="date-input">
+        <div class="name mm">(MM/YY)</div>
+        <input type="text" class="year-input" placeholder="YY">
+      </div>
+      <div class="cvc">
+      <div class="name cvc-name">
+        CVC
+      </div>
+        <input type="text" class="cvc-input" placeholder="666">
+      </div>
+      </div>
+      <button class="confirm">Confirm</button>
+    </div>
+    <div class="form formik">
+    <div>
+      <img class="bird" src="./images/icon-complete.svg" alt="">
+      <p class="thank">thank you!</p>
+      <p class="we">We've added your calls deatils.</p>
+    </div>
+    <button class="continue">Continue</button>    
+  </div>
+  </div>
+  </div>
+
+  <div class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+    Coded by <a href="https://github.com/Szymonnowicki1">Szymon Nowicki</a>.
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
